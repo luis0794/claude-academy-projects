@@ -1,0 +1,23 @@
+{
+  "name": "claude-platform-101-primera-llamada-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lección 'Tu primera llamada a la API' del curso Claude Platform 101 (Anthropic Academy)",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "hola": "node --env-file=.env.local src/hola.mts",
+    "revisar": "node --env-file=.env.local src/revisar-codigo.mts",
+    "preguntar": "node --env-file=.env.local src/preguntar.mts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
