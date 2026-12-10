@@ -1,4 +1,4 @@
-# 01 · Your first API call
+# 02 · Your first API call
 
 Proyecto base de la lección [Your first API call](https://academy.claude.com/es/courses/claude-platform-101/your-first-api-call) ("Tu primera llamada a la API") del curso **Claude Platform 101**.
 
@@ -22,7 +22,7 @@ La idea es tener a mano el patrón sobre el que se construye todo lo demás: una
 ## Puesta en marcha
 
 ```bash
-cd claude-platform-101/01-first-api-call
+cd claude-platform-101/02-first-api-call
 npm install
 cp .env.example .env.local   # luego edita .env.local y pon tu API key real
 npm run hello
