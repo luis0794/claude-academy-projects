@@ -10,9 +10,29 @@ import { client, MODEL } from "../shared/config.mts";
 const messages: Anthropic.Beta.BetaMessageParam[] = [];
 const rl = createInterface({ input: process.stdin, output: process.stdout });
 
+// Stop cleanly when the input ends (Ctrl-D or a closed pipe):
+// rl.question never resolves after close, so race it against the close event.
+let inputClosed = false;
+const closed = new Promise<null>((resolve) =>
+  rl.once("close", () => {
+    inputClosed = true;
+    resolve(null);
+  }),
+);
+
+async function readLine(prompt: string): Promise<string | null> {
+  if (inputClosed) return null;
+  try {
+    const answer = await Promise.race([rl.question(prompt), closed]);
+    return answer === null ? null : answer.trim();
+  } catch {
+    return null; // readline was closed while waiting for input
+  }
+}
+
 while (true) {
-  const input = (await rl.question("\nYou: ")).trim();
-  if (!input || input === "exit") break;
+  const input = await readLine("\nYou: ");
+  if (input === null || !input || input === "exit") break;
   messages.push({ role: "user", content: input });
 
   const response = await client.beta.messages.create({
