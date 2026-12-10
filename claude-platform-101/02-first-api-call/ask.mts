@@ -2,7 +2,7 @@
 // Usage: npm run ask -- "What is a token?"
 // Optional: --system "instructions" to change Claude's behavior.
 import { parseArgs } from "node:util";
-import { client, MODEL, getResponseText, printUsage } from "./config.mts";
+import { client, MODEL, getResponseText, printUsage } from "../shared/config.mts";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,

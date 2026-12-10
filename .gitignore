@@ -1,5 +1,5 @@
 # Dependencias
-node_modules/
+node_modules
 
 # Variables de entorno (nunca subir claves reales)
 .env
@@ -10,8 +10,3 @@ node_modules/
 .DS_Store
 .vscode/
 .idea/
-
-# Python
-.venv/
-__pycache__/
-*.pyc

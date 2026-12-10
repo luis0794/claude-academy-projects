@@ -1,0 +1,31 @@
+{
+  "name": "claude-platform-101",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Examples for every lesson of the Claude Platform 101 course (Anthropic Academy)",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "01:help-desk": "node --env-file=.env.local 01-what-is-the-claude-platform/help-desk-draft.mts",
+    "02:hello": "node --env-file=.env.local 02-first-api-call/hello.mts",
+    "02:review": "node --env-file=.env.local 02-first-api-call/review-code.mts",
+    "02:ask": "node --env-file=.env.local 02-first-api-call/ask.mts",
+    "03:compare": "node --env-file=.env.local 03-choosing-the-right-model/compare.mts",
+    "04:agent": "node --env-file=.env.local 04-agent-loop/agent.mts",
+    "05:multiple-tools": "node --env-file=.env.local 05-tool-use/multiple-tools.mts",
+    "05:tool-runner": "node --env-file=.env.local 05-tool-use/tool-runner.mts",
+    "06:road-trip": "node --env-file=.env.local 06-extended-thinking/road-trip.mts",
+    "06:effort": "node --env-file=.env.local 06-extended-thinking/effort-compare.mts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

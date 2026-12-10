@@ -1,13 +1,13 @@
-// Shared configuration for the lesson examples.
+// Shared configuration for every lesson of the course.
 import Anthropic from "@anthropic-ai/sdk";
 
 // Default model: the most recent one when this project was written.
-// The course lesson uses "claude-sonnet-5"; override it with CLAUDE_MODEL in .env.local.
+// Override it with CLAUDE_MODEL in .env.local.
 export const MODEL = process.env.CLAUDE_MODEL ?? "claude-opus-5-5";
 
 if (!process.env.ANTHROPIC_API_KEY) {
   console.error(
-    "Missing ANTHROPIC_API_KEY. Copy .env.example to .env.local and set your API key.",
+    "Missing ANTHROPIC_API_KEY. Copy .env.example to .env.local (in claude-platform-101/) and set your API key.",
   );
   process.exit(1);
 }

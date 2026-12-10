@@ -1,6 +1,6 @@
 // Step 2: the real example from the lesson, reviewing buggy code.
 // A system prompt defines Claude's personality.
-import { client, MODEL, getResponseText, printUsage } from "./config.mts";
+import { client, MODEL, getResponseText, printUsage } from "../shared/config.mts";
 
 const buggyCode = `
 function add(a, b) {
