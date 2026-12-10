@@ -24,7 +24,7 @@ claude-academy-projects/
 
 | Curso | Carpeta | Estado |
 |-------|---------|--------|
-| Claude Platform 101 | [`claude-platform-101/`](claude-platform-101/) | En curso |
+| Claude Platform 101 | [`claude-platform-101/`](claude-platform-101/) | Ejemplos de las 13 lecciones |
 
 ## Convenciones
 

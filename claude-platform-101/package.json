@@ -18,6 +18,14 @@
     "05:tool-runner": "node --env-file=.env.local 05-tool-use/tool-runner.mts",
     "06:road-trip": "node --env-file=.env.local 06-extended-thinking/road-trip.mts",
     "06:effort": "node --env-file=.env.local 06-extended-thinking/effort-compare.mts",
+    "07:server-tools": "node --env-file=.env.local 07-built-in-tools/server-tools.mts",
+    "08:status-report": "node --env-file=.env.local 08-skills/status-report.mts",
+    "09:mcp": "node --env-file=.env.local 09-mcp/linear-tools.mts",
+    "10:caching": "node --env-file=.env.local 10-context-management/prompt-caching.mts",
+    "10:compaction": "node --env-file=.env.local 10-context-management/compaction.mts",
+    "10:memory": "node --env-file=.env.local 10-context-management/memory-tool.mts",
+    "12:line-counter": "node --env-file=.env.local 12-first-managed-agent/line-counter.mts",
+    "13:weather": "node --env-file=.env.local 13-building-with-claude-code/weather.solution.mts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

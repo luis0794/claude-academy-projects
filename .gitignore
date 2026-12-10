@@ -10,3 +10,6 @@ node_modules
 .DS_Store
 .vscode/
 .idea/
+
+# Local memory store of the memory tool example (lesson 10)
+.memory/
