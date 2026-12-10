@@ -10,29 +10,16 @@ import { client, MODEL } from "../shared/config.mts";
 const messages: Anthropic.Beta.BetaMessageParam[] = [];
 const rl = createInterface({ input: process.stdin, output: process.stdout });
 
-// Stop cleanly when the input ends (Ctrl-D or a closed pipe):
-// rl.question never resolves after close, so race it against the close event.
-let inputClosed = false;
-const closed = new Promise<null>((resolve) =>
-  rl.once("close", () => {
-    inputClosed = true;
-    resolve(null);
-  }),
-);
-
-async function readLine(prompt: string): Promise<string | null> {
-  if (inputClosed) return null;
-  try {
-    const answer = await Promise.race([rl.question(prompt), closed]);
-    return answer === null ? null : answer.trim();
-  } catch {
-    return null; // readline was closed while waiting for input
+// Iterating over readline handles both typed and piped input, and ends
+// cleanly when the input closes (Ctrl-D or end of a pipe).
+process.stdout.write("\nYou: ");
+for await (const line of rl) {
+  const input = line.trim();
+  if (input === "exit") break;
+  if (!input) {
+    process.stdout.write("You: ");
+    continue;
   }
-}
-
-while (true) {
-  const input = await readLine("\nYou: ");
-  if (input === null || !input || input === "exit") break;
   messages.push({ role: "user", content: input });
 
   const response = await client.beta.messages.create({
@@ -57,6 +44,7 @@ while (true) {
 
   // Keep the full response, including any compaction block, in the history.
   messages.push({ role: "assistant", content: response.content });
+  process.stdout.write("\nYou: ");
 }
 
 rl.close();
